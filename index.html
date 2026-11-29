@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قراءتي الجديدة — آدم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--p:#7c3aed;--p2:#a855f7;--pk:#ff5ea8;--y:#ffd23f;--g:#22c55e;--b:#38bdf8;--o:#ff9f1c;--ink:#2b1b5a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#2e1065 0%,#6d28d9 38%,#c026d3 75%,#ff7ab8 100%);background-attachment:fixed;overflow-x:hidden;user-select:none}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#sky i{position:absolute;color:#fff;opacity:.8;animation:tw 3s infinite ease-in-out;font-style:normal}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+#app{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:12px 14px 110px}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;color:#fff;padding:6px 2px}
+.chip{background:rgba(255,255,255,.2);backdrop-filter:blur(6px);border:2px solid rgba(255,255,255,.35);border-radius:30px;padding:4px 12px;font-weight:900;font-size:16px;white-space:nowrap}
+.hero{display:flex;align-items:center;gap:12px;margin:8px 0 14px}
+.mascot{font-size:78px;line-height:1;animation:bob 2.2s infinite ease-in-out;cursor:pointer;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+.bubble{position:relative;background:#fff;border-radius:22px;padding:12px 16px;font-weight:700;font-size:19px;line-height:1.7;box-shadow:0 8px 0 rgba(0,0,0,.12);flex:1}
+.bubble:before{content:"";position:absolute;right:-12px;top:30px;border:10px solid transparent;border-left-color:#fff;border-right:0;transform:scaleX(-1);}
+h1{margin:0;color:#fff;font-size:30px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+h2{color:#fff;font-size:24px;margin:14px 0 8px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.btn{border:0;border-radius:24px;padding:14px 12px;font-family:inherit;font-weight:900;font-size:20px;color:#fff;cursor:pointer;box-shadow:0 7px 0 rgba(0,0,0,.25);transition:transform .08s,box-shadow .08s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.btn:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn .em{font-size:40px;line-height:1.1}
+.c1{background:linear-gradient(#ff7ab8,#ec4899)}.c2{background:linear-gradient(#60a5fa,#2563eb)}.c3{background:linear-gradient(#4ade80,#16a34a)}.c4{background:linear-gradient(#fbbf24,#f59e0b);color:#5b3a00}.c5{background:linear-gradient(#c084fc,#7c3aed)}.c6{background:linear-gradient(#fb923c,#ea580c)}
+.card{background:#fff;border-radius:26px;padding:16px;box-shadow:0 8px 0 rgba(0,0,0,.14)}
+.back{background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:20px;font-family:inherit;font-weight:900;font-size:18px;padding:6px 16px;cursor:pointer}
+.island{border-radius:28px;padding:12px 14px 16px;margin-bottom:16px;box-shadow:0 8px 0 rgba(0,0,0,.16);color:#fff}
+.island h3{margin:0 0 10px;font-size:22px;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.letters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.lt{width:74px;border:0;border-radius:22px;background:#fff;color:var(--ink);font-family:inherit;cursor:pointer;padding:6px 0 4px;box-shadow:0 6px 0 rgba(0,0,0,.2);position:relative}
+.lt:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.lt b{display:block;font-size:42px;line-height:1.25;font-weight:900}
+.lt small{display:block;font-size:14px;letter-spacing:2px;min-height:18px}
+.lt.done{background:linear-gradient(#fff7c2,#ffe066)}
+.big{font-size:150px;line-height:1.15;font-weight:900;text-align:center;color:var(--p);text-shadow:4px 4px 0 #f0abfc;cursor:pointer}
+.syl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.syl button{font-family:inherit;font-size:44px;font-weight:900;border:0;border-radius:20px;background:linear-gradient(#e9d5ff,#d8b4fe);color:var(--p);padding:6px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.syl button:active{transform:translateY(3px)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.w{background:#fff;border-radius:22px;text-align:center;padding:10px 4px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.16);border:3px solid transparent}
+.w:active{transform:translateY(4px)}
+.w .e{font-size:54px;line-height:1.2}
+.w .t{font-size:25px;font-weight:900;margin-top:2px}
+.w .t mark{background:#ffe066;color:#c026d3;border-radius:8px;padding:0 3px}
+.q{font-size:26px;font-weight:900;text-align:center;margin:6px 0 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:4px solid #e9d5ff;background:#fff;border-radius:24px;font-family:inherit;font-weight:900;font-size:30px;padding:12px 6px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.14);color:var(--ink)}
+.opt .e{display:block;font-size:64px;line-height:1.2}
+.opt.ok{background:#bbf7d0;border-color:#22c55e;animation:pop .4s}
+.opt.no{background:#fecaca;border-color:#ef4444;animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.12)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.bar{height:16px;background:rgba(255,255,255,.35);border-radius:10px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#ff9f1c);border-radius:10px;transition:width .4s}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:70px;direction:rtl;margin:8px 0}
+.tile{width:62px;height:70px;border-radius:18px;background:linear-gradient(#fde68a,#fbbf24);border:0;font-family:inherit;font-size:38px;font-weight:900;color:#5b3a00;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.slot{width:62px;height:70px;border-radius:18px;border:4px dashed #c4b5fd;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;color:var(--p)}
+.fc{perspective:900px;height:340px;cursor:pointer}
+.fc>div{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.flip>div{transform:rotateY(180deg)}
+.fc .f,.fc .bk{position:absolute;inset:0;backface-visibility:hidden;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.fc .f{background:linear-gradient(#fff,#fdf4ff)}.fc .bk{background:linear-gradient(#fef08a,#fbbf24);transform:rotateY(180deg)}
+.fc .e{font-size:140px;line-height:1.1}.fc .t{font-size:60px;font-weight:900}
+.modal{position:fixed;inset:0;background:rgba(30,10,70,.7);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal .card{max-width:480px;width:100%;max-height:88vh;overflow:auto;font-size:19px;line-height:1.9}
+.foot{position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(46,16,101,.92);backdrop-filter:blur(8px);display:flex;justify-content:center;gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.foot button{flex:1;max-width:200px;border:0;border-radius:18px;font-family:inherit;font-weight:900;font-size:16px;padding:8px 4px;color:#fff;background:rgba(255,255,255,.18);cursor:pointer}
+.fall{position:fixed;top:-50px;z-index:99;pointer-events:none;font-size:30px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.badge{background:#fff;border-radius:22px;text-align:center;padding:10px 4px;box-shadow:0 6px 0 rgba(0,0,0,.14)}
+.badge.off{filter:grayscale(1);opacity:.45}
+.badge .e{font-size:48px}.badge .t{font-weight:900;font-size:15px}
+.sp-ex{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.sp-ex span{background:#f3e8ff;border-radius:16px;padding:4px 14px;font-size:30px;font-weight:900;color:var(--p);cursor:pointer}
+@media(max-width:480px){.big{font-size:120px}.g4{grid-template-columns:1fr 1fr}.lt{width:66px}.lt b{font-size:38px}.mascot{font-size:64px}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div id="app"></div>
+<div class="foot">
+  <button onclick="invite()">📣 ادعُ صديقاً</button>
+  <button onclick="installInfo()">📲 حمّل التطبيق</button>
+  <button onclick="about()">💜 من نحن</button>
+</div>
+<script>
+/* ===== بيانات الكتاب: الوحدات والحروف والكلمات ===== */
+const UNITS=[
+ {n:'الوحدة الأولى: أسرتي',e:'🏡',c:'linear-gradient(#f472b6,#db2777)',s:'ماما بابا',pg:30},
+ {n:'الوحدة الثانية: مدرستي',e:'🏫',c:'linear-gradient(#60a5fa,#2563eb)',s:'مدرستي',pg:48},
+ {n:'الوحدة الثالثة: وطني',e:'🇮🇶',c:'linear-gradient(#34d399,#059669)',s:'نحن أطفال العراق',pg:70},
+ {n:'الوحدة الرابعة: صحتي وبيئتي',e:'🌳',c:'linear-gradient(#fbbf24,#d97706)',s:null},
+ {n:'الوحدة الخامسة: هواياتي وألعابي',e:'⚽',c:'linear-gradient(#c084fc,#7e22ce)',s:'نغني',pg:108},
+ {n:'الوحدة السادسة: العالم من حولي',e:'🔭',c:'linear-gradient(#fb7185,#e11d48)',s:'الحاسوب',pg:128}
+];
+const RAW=`
+0|ب|الباء|خُبْز🍞;حَلِيب🥛;بَقَرَة🐄;بُرْتُقَال🍊;طَبِيب👨‍⚕️;بُوق🎺;بَاب🚪;بَطِّيخ🍉;بَصَل🧅;جُبْن🧀;طَبْل🥁
+0|م|الميم|قَمْح🌾;ثُوم🧄;مِفْتَاح🔑;مُرَبَّع🟪;مَوْز🍌;لَيْمُون🍋;مِقَصّ✂️;مُثَلَّث🔺;تِمْسَاح🐊;مِيزَان⚖️
+0|د|الدال|دُمْيَة🧸;دَرَج🪜;دِيك🐓;دَار🏠;قِدْر🍲;دُبّ🐻;دُودَة🪱;دِرْهَم🪙;مَدْرَسَة🏫;دَلْو🪣
+0|ف|الفاء|مِعْطَف🧥;فِنْجَان☕;فُسْتَان👗;فَرَاشَة🦋;فِيل🐘;نَافُورَة⛲;فَانُوس🏮;فَهْد🐆;عُصْفُور🐦;ضِفْدَع🐸;حَفْلَة🎉
+1|ر|الراء|قِرْد🐒;جَزَر🥕;رِجْل🦶;سَرِير🛏️;خَرُوف🐑;مِبْرَاة✏️;رِبَاط👔;رُزّ🍚;رَضِيع👶;رِيشَة🪶;فُرْشَاة🖌️
+1|س|السين|سَلَّة🧺;سُلَحْفَاة🐢;سِتَارَة🎭;شَمْس☀️;مِسْمَار🔩;سَاعَة⏰;سُوق🛒;سَنْجَاب🐿️;سُكَّر🍬;حَاسُوب💻;نَسْر🦅;مِسْطَرَة📏
+1|ن|النون|نَمْل🐜;نُجُوم⭐;نَار🔥;نُمُور🐅;بِنْت👧;بُنْدُق🌰;نَسْر🦅;فَانُوس🏮;جُنُود🪖;حِصَان🐴
+1|ت|التاء|تُفَّاحَة🍎;تَاج👑;تِمْسَاح🐊;عَنْكَبُوت🕷️;تُوت🍇;سُتْرَة🧥;شَتْلَات🌱;مِفْتَاح🔑
+1|ة|التاء المربوطة|مِبْرَاة✏️;مِسْطَرَة📏;حَقِيبَة🎒;تِلْمِيذَة👧;مَدْرَسَة🏫;سَمَكَة🐟;دُمْيَة🧸;وَرْدَة🌹;سَفِينَة🚢;بُومَة🦉
+2|و|الواو|وَرْدَة🌹;دَلْو🪣;طَاوُوس🦚;فَوَاكِه🍎;تَلْوِين🎨;دَوَاء💊;قَوْس🏹;خَوْخ🍑;مَوْز🍌;وَجْه🙂
+2|ي|الياء|يَقْطِين🎃;يَد✋;شَاي🍵;لَيْمُون🍋;خِيَار🥒;طُيُور🐦;يُصَفِّق👏;زَيْت🫒;بَيْض🥚;يَاسَمِين🌼
+2|ق|القاف|قَلَم✏️;قُبَّعَة🧢;قِرْش🦈;بَطْرِيق🐧;صَقْر🦅;قَارِب🛶;نُقُود💵;قُنْفُذ🦔;قِصَّة📖;عَقْرَب🦂;حَقْل🌾;بُرْتُقَال🍊
+2|ل|اللام|لَحْم🥩;لُعْبَة🪀;لِسَان👅;كَلْب🐕;غَزَال🦌;حَلِيب🥛;قُلُوب❤️;لَاعِب⚽;ثَلَاثَة3️⃣;بَالُون🎈;فُلْفُل🌶️;مَلْعَب🏟️
+2|ط|الطاء|طَبِيب👨‍⚕️;طُيُور🐦;طِفْل👶;بَطْرِيق🐧;يَقْطِين🎃;عُطُور🧴;قُبْطَان🧑‍✈️;طَبْل🥁;قِطَار🚂;مُسْتَطِيل🟨;مَطْبَخ🍳;مِطْرَقَة🔨
+2|ع|العين|عَلَم🇮🇶;عُود🪕;عِنَب🍇;عُصْفُور🐦;شُعْلَة🔥;إِصْبَع☝️;عِظَام🦴;عَالِم🔬;ثَعْلَب🦊;نَعْنَاع🌿;لُعْبَة🪀
+3|ح|الحاء|حَمَامَة🕊️;حُبُوب🌾;حِذَاء👟;مِفْتَاح🔑;لَحْم🥩;حَائِط🧱;حُوت🐋;حَلْوَى🍬;مِحْرَار🌡️;مَحْفَظَة👛
+3|ش|الشين|شَمْعَة🕯️;شُبَّاك🪟;شِرَاع⛵;أَشْجَار🌳;مِشْمِش🍑;شَارِع🛣️;شَمْس☀️;شِبْل🦁;مِشْعَل🔥;عُشْب🌿
+3|ز|الزاي|زَهْرَة🌹;زُجَاجَة🍼;زِرّ🔘;غَزَال🦌;زَيْتُون🫒;زِينَة🎉;حَلَزُون🐌;جَزِيرَة🏝️;مَاعِز🐐;مِزْمَار🎶;أَزْهَار💐
+3|ج|الجيم|نَجْم⭐;ثَلْج🧊;جِسْر🌉;جُبْن🧀;جَزَر🥕;جَامِع🕌;جَامُوسَة🐃;رِجْل🦶;مِجْهَر🔬
+3|ص|الصاد|صُنْدُوق📦;صِنَّارَة🎣;إِصْبَع☝️;صُوص🐤;صِيصَان🐥;صَقْر🦅;صَارُوخ🚀;صُورَة🖼️;مِصْبَاح💡;قَصْر🏰;عَصِير🧃
+4|أ|الهمزة (أ)|أَرْنَب🐰;أُذُن👂;أَسَد🦁;أُخْطُبُوط🐙;فَأْر🐭;إِوَزَّة🦢;إِبْرِيق🫖;أَزْهَار💐;فَأْس🪓
+4|ض|الضاد|ضِرْس🦷;رَضِيع👶;ضَابِط👮;مِضْرَب🏏;يَضْحَك😄;وُضُوء🚰;ضِفْدَع🐸;ضُيُوف👨‍👩‍👧
+4|خ|الخاء|خَشَب🪵;خُبْز🍞;خِيَار🥒;خَوْخ🍑;أُخْطُبُوط🐙;نَخْل🌴;خَاتَم💍;صَخْرَة🪨;خَس🥬;خُوذَة⛑️;مَطْبَخ🍳
+4|ث|الثاء|ثَعْلَب🦊;ثُعْبَان🐍;ثِيَاب👕;ثَلْج🧊;ثَوْر🐂;ثُوم🧄;أَثَاث🛋️;مُثَلَّث🔺;أَثْقَال🏋️;ثَلَاثَة3️⃣;اِثْنَان2️⃣
+4|ك|الكاف|كَلْب🐕;كُرَة⚽;كِتَاب📖;كُوب☕;كِيس🛍️;بُرْكَان🌋;دِيك🐓;مَكْتَبَة📚;كُتُب📚
+5|غ|الغين|غَزَال🦌;غُصْن🌿;مَغْسَلَة🚰;بَبَغَاء🦜;غُورِيلَّا🦍;غَابَة🌳;غِذَاء🥗;غَنَم🐑;غَوَّاص🤿
+5|ه|الهاء|هِلَال🌙;هُدْهُد🐦;هَاتِف📱;هَدِيَّة🎁;سَهْم🏹;مُنَبِّه⏰;زُهُور💐;مُهْر🐴;ذَهَب🥇;طَاهِي👨‍🍳
+5|ذ|الذال|ذِيل🦊;ذُبَابَة🪰;ذِرَاع💪;قُنْفُذ🦔;تَذْكِرَة🎫;بُذُور🌱;حِذَاء👟;مُذِيع📺;ذَقَن🧔;مِذْيَاع📻
+5|ظ|الظاء|ظَلَام🌑;ظُفْر💅;عَظْم🦴;عِظَام🦴;حَظِيرَة🐄;نَاظُور🔭;ظَرْف✉️;نَظَّارَة👓;أَظَافِر💅
+`.trim().split('\n');
+const EMOJI_RE=/(\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|️⃣)*|[0-9]️⃣|🇮🇶)/u;
+const LET=RAW.map((l,i)=>{const [u,ch,name,ws]=l.split('|');
+ return {i,u:+u,ch,name,w:ws.split(';').map(x=>{const m=x.match(EMOJI_RE);const k=x.indexOf(m[0]);return {t:x.slice(0,k),e:x.slice(k)}})}});
+const ALLW=[];LET.forEach(L=>L.w.forEach(w=>{if(!ALLW.find(a=>a.t===w.t))ALLW.push(w)}));
+const strip=s=>s.replace(/[ً-ٰٟـ]/g,'');
+const norm=s=>strip(s).replace(/[إأآٱ]/g,'ا');
+function has(w,ch){const s=strip(w);if(ch==='أ')return /[أإآ]/.test(s);return s.includes(ch)}
+const dispCh=L=>L.ch==='ه'?'هـ':L.ch;
+
+/* ===== الحالة والحفظ ===== */
+let S={stars:0,days:[],done:{},best:{},games:0,words:0};
+try{const x=localStorage.getItem('adam_read_v1');if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
+const save=()=>{try{localStorage.setItem('adam_read_v1',JSON.stringify(S))}catch(e){}};
+(function(){const d=new Date().toDateString();if(!S.days.includes(d)){S.days.push(d);S.days=S.days.slice(-60);save()}})();
+function streak(){let n=0;const d=new Date();for(;;){if(S.days.includes(d.toDateString())){n++;d.setDate(d.getDate()-1)}else break}return n}
+const LEVELS=[[0,'نجم مبتدئ','🌱'],[15,'قارئ صغير','📗'],[40,'قارئ ماهر','🚀'],[90,'فارس الحروف','🛡️'],[160,'أمير القراءة','👑'],[260,'بطل القراءة','🏆']];
+function level(){let l=LEVELS[0];for(const x of LEVELS)if(S.stars>=x[0])l=x;return l}
+function addStars(n){const b=level()[1];S.stars+=n;save();const a=level()[1];if(a!==b){setTimeout(()=>{confetti(40);say('مبروك! صرتَ الآن «'+a+'» 🎉');beep('win')},500)}}
+
+/* ===== الصوت والنطق ===== */
+let AC;function beep(t){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const seq={ok:[[660,.1],[880,.15]],no:[[220,.2]],win:[[523,.12],[659,.12],[784,.12],[1047,.3]],tap:[[500,.05]]}[t]||[];let at=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=t==='no'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,at);g.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(g);g.connect(AC.destination);o.start(at);o.stop(at+d);at+=d*.9})}catch(e){}}
+let voice=null;function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^ar/i.test(x.lang));voice=v.find(x=>/SA|EG|AE/i.test(x.lang))||v[0]||null}catch(e){}}
+try{speechSynthesis.onvoiceschanged=pickVoice;pickVoice()}catch(e){}
+function speak(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(voice)u.voice=voice;u.rate=rate||.8;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
+function confetti(n){const E=['⭐','🎉','✨','💜','🌟','🎈','🍬'];for(let i=0;i<(n||30);i++){const s=document.createElement('div');s.className='fall';s.textContent=E[i%E.length];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.8+'s';s.style.fontSize=(20+Math.random()*24)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),3500)}}
+const CHEER=['أحسنتَ يا آدم! 🌟','ممتاز! أنت رائع 👏','صحيح! يا لك من ذكي 🧠','برافو يا بطل! 🏅','عمل جميل! استمرّ 🚀','ما شاء الله عليك! 💜'];
+const TRY=['لا بأس، حاول مرة أخرى 💪','قريب جداً! ركّز قليلاً 🔍','المحاولة تصنع الأبطال 🌈'];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let sayText='';function say(t){sayText=t;const b=document.getElementById('say');if(b)b.textContent=t}
+
+/* ===== العرض ===== */
+const $=id=>document.getElementById(id);
+const app=$('app');
+let view={n:'home'};
+function go(n,p){view=Object.assign({n},p||{});beep('tap');render();window.scrollTo(0,0)}
+function topbar(back){const l=level();return `<div class="top">${back?`<button class="back" onclick="go('${back}')">➜ رجوع</button>`:'<span class="chip">قراءتي الجديدة 📚</span>'}<span style="display:flex;gap:6px"><span class="chip">🔥 ${streak()}</span><span class="chip">⭐ ${S.stars}</span><span class="chip">${l[2]} ${l[1]}</span></span></div>`}
+function mascot(t){return `<div class="hero"><div class="mascot" onclick="speak(sayText);beep('tap')">🦉</div><div class="bubble" id="say">${t}</div></div>`}
+function render(){({home,map,letter,games,quiz,cards,special,badges,unscr}[view.n]||home)()}
+
+function home(){
+ const hr=new Date().getHours();const g=hr<12?'صباح الخير':hr<18?'مرحباً':'مساء الخير';
+ const hello=`${g} يا آدم! ✨ أنا البومة «بوبو». هيا نتعلم القراءة ونجمع النجوم معاً!`;sayText=hello;
+ app.innerHTML=topbar()+`<h1 style="text-align:center;margin-top:4px">أهلاً بالبطل آدم محمد عبد الله 🌟</h1>`+mascot(hello)+`
+ <div class="grid g2">
+  <button class="btn c1" onclick="go('map')"><span class="em">🗺️</span>رحلة الحروف</button>
+  <button class="btn c2" onclick="go('games')"><span class="em">🎮</span>الألعاب</button>
+  <button class="btn c3" onclick="go('cards',{u:-1})"><span class="em">🃏</span>بطاقات الكلمات</button>
+  <button class="btn c4" onclick="go('special')"><span class="em">📖</span>دروس خاصة</button>
+  <button class="btn c5" onclick="go('badges')"><span class="em">🏆</span>أوسمتي</button>
+  <button class="btn c6" onclick="quickQuiz()"><span class="em">⚡</span>تحدٍّ سريع</button>
+ </div>
+ <p style="color:#fff;text-align:center;font-weight:700;margin-top:18px">تطبيق مخصّص لـ آدم — الصف الأول الابتدائي<br>مأخوذ من كتاب «قراءتي الجديدة»</p>`;
+}
+function map(){
+ sayText='اختر حرفاً لنبدأ المغامرة! الحروف الذهبية أنجزتَها بنجاح ⭐';
+ let h=topbar('home')+mascot(sayText);
+ UNITS.forEach((U,ui)=>{h+=`<div class="island" style="background:${U.c}"><h3>${U.e} ${U.n}</h3><div class="letters">`+
+  LET.filter(L=>L.u===ui).map(L=>{const b=S.best[L.ch]||0;return `<button class="lt ${b?'done':''}" onclick="go('letter',{i:${L.i}})"><b>${dispCh(L)}</b><small>${'⭐'.repeat(b)}</small></button>`}).join('')+
+  `</div>${U.s?`<p style="margin:10px 0 0;font-weight:700">🎵 نشيد «${U.s}» — في كتابك صفحة ${U.pg}</p>`:''}</div>`});
+ app.innerHTML=h;
+}
+function letter(){
+ const L=LET[view.i];const c=L.ch,U=UNITS[L.u];
+ let syl='';
+ if(c==='ة'){syl=''}else{
+  const k=c==='أ'?['أَ','أُ','إِ','أَا','أُو','إِي']:[c+'َ',c+'ُ',c+'ِ',c+'َا',c+'ُو',c+'ِي'];
+  syl=`<div class="card" style="margin-bottom:14px"><div class="q" style="font-size:22px">اضغط على كل مقطع واستمع إليه 🔊</div><div class="syl">`+k.map(x=>`<button onclick="speak('${x}',.6)">${x}</button>`).join('')+`</div></div>`}
+ const info=c==='ة'?`<p style="font-size:20px;font-weight:700;text-align:center;margin:4px 0">التاء المربوطة تأتي في آخر الكلمة: مدرسةٌ، وردةٌ، سمكةٌ</p>`:'';
+ sayText=`هذا حرف «${L.name}». اضغط على الحرف لتسمع اسمه، ثم على الصور لتسمع الكلمات!`;
+ app.innerHTML=topbar('map')+mascot(sayText)+`<div class="card" style="margin-bottom:14px;background:linear-gradient(#fff,#fdf4ff)">
+  <div class="big" onclick="speak('${L.name.replace(/ \(.*\)/,'')}');beep('tap')">${dispCh(L)}</div>${info}
+  <div style="text-align:center;font-weight:900;font-size:22px">${L.name} — ${U.e} ${U.n.split(': ')[1]}</div></div>`+syl+
+  `<h2>كلمات فيها حرف ${dispCh(L)}</h2><div class="words">`+L.w.map((w,j)=>`<div class="w" onclick="sayWord(${L.i},${j},this)"><div class="e">${w.e}</div><div class="t">${hl(w.t,c)}</div></div>`).join('')+`</div>
+  <div class="grid g2" style="margin-top:18px"><button class="btn c3" onclick="startQuiz({letter:${L.i},count:5,type:'mix'})"><span class="em">🎯</span>تحدَّ نفسك</button><button class="btn c6" onclick="go('unscr',{letter:${L.i}})"><span class="em">🧩</span>رتّب الحروف</button></div>
+  <div class="grid g2" style="margin-top:12px">${L.i>0?`<button class="btn c5" onclick="go('letter',{i:${L.i-1}})">➜ الحرف السابق</button>`:'<span></span>'}${L.i<LET.length-1?`<button class="btn c2" onclick="go('letter',{i:${L.i+1}})">الحرف التالي ⬅</button>`:'<span></span>'}</div>`;
+ if(!S.done[c]){S.done[c]=1;S.words+=0;save()}
+}
+function hl(t,c){const out=[];const ch=c==='أ'?/[أإآ]/:new RegExp(c);let seen=false;return [...t].map(x=>{if(ch.test(x)&&!seen){seen=true;return `<mark>${x}</mark>`}return x}).join('')}
+function sayWord(i,j,el){const w=LET[i].w[j];speak(w.t);beep('tap');if(el){el.style.borderColor='#c026d3';setTimeout(()=>el.style.borderColor='transparent',600)}}
+
+/* ===== الألعاب ===== */
+let GS={count:10,type:'mix'};
+function games(){
+ sayText='اختر نوع اللعبة وعدد الأسئلة، وكل إجابة صحيحة تعطيك نجمة ⭐';
+ const T=[['mix','🎲','لعبة منوّعة','c1'],['listen','🔊','استمع واختر الصورة','c2'],['pic','🖼️','ما اسم هذه الصورة؟','c3'],['find','🔎','أين الحرف؟','c4']];
+ app.innerHTML=topbar('home')+mascot(sayText)+`<h2>عدد الأسئلة</h2><div class="grid g4">`+[5,10,15,20].map(n=>`<button class="btn ${GS.count===n?'c4':'c5'}" onclick="GS.count=${n};render()" style="font-size:28px">${n}</button>`).join('')+`</div><h2>اختر اللعبة</h2><div class="grid g2">`+T.map(t=>`<button class="btn ${t[3]}" onclick="startQuiz({count:GS.count,type:'${t[0]}'})"><span class="em">${t[1]}</span>${t[2]}</button>`).join('')+`</div><div style="margin-top:12px"><button class="btn c6" style="width:100%" onclick="go('unscr',{})"><span class="em">🧩</span>رتّب حروف الكلمة</button></div>`;
+}
+function quickQuiz(){startQuiz({count:5,type:'mix'})}
+let Q=null;
+function startQuiz(o){
+ const pool=o.letter!=null?LET[o.letter].w:ALLW;let qs=[];const types=o.type==='mix'?['listen','pic','find']:[o.type];
+ for(let k=0;k<o.count;k++)qs.push(makeQ(types[k%types.length],o.letter,k));
+ Q={qs,i:0,ok:0,o,lock:false};go('quiz');
+}
+function makeQ(type,li,k){
+ const pool=li!=null?LET[li].w:ALLW;
+ if(type==='find'){const L=li!=null?LET[li]:rnd(LET);const right=rnd(L.w);const wrong=shuf(ALLW.filter(w=>!has(w.t,L.ch)&&w.e!==right.e)).slice(0,3);
+  return {type,say:'',prompt:`أيّ كلمة فيها حرف «${dispCh(L)}»؟`,opts:shuf([right,...wrong]).map(w=>({t:w.t,e:w.e,ok:w===right})),mode:'both'}}
+ const right=rnd(pool);const wrong=shuf(ALLW.filter(w=>w.e!==right.e&&norm(w.t)!==norm(right.t))).slice(0,3);
+ const opts=shuf([right,...wrong]).map(w=>({t:w.t,e:w.e,ok:w===right}));
+ if(type==='listen')return {type,say:right.t,prompt:'استمع جيداً 🔊 ثم اختر الصورة الصحيحة',opts,mode:'emoji'};
+ return {type:'pic',say:'',prompt:`<span style="font-size:90px;display:block">${right.e}</span>ما اسم هذه الصورة؟`,opts,mode:'text'};
+}
+function quiz(){
+ const q=Q.qs[Q.i];Q.lock=false;
+ sayText=rnd(['فكّر جيداً! أنت قادر 💪','خذ وقتك يا بطل 🌈','أنا أصدّق بك! ⭐']);
+ app.innerHTML=topbar('home')+`<div class="bar"><i style="width:${Q.i/Q.qs.length*100}%"></i></div><div style="color:#fff;font-weight:900;text-align:center">السؤال ${Q.i+1} من ${Q.qs.length} • ✅ ${Q.ok}</div>
+ <div class="card" style="margin-top:8px"><div class="q">${q.prompt}</div>${q.type==='listen'?`<div style="text-align:center;margin-bottom:12px"><button class="btn c2" style="display:inline-flex;padding:10px 26px" onclick="speak(Q.qs[Q.i].say)"><span class="em">🔊</span>أعِد الكلمة</button></div>`:''}
+ <div class="opts">`+q.opts.map((o,j)=>`<button class="opt" id="o${j}" onclick="pick(${j})">${q.mode==='emoji'?`<span class="e">${o.e}</span>`:q.mode==='both'?`<span class="e">${o.e}</span>${o.t}`:o.t}</button>`).join('')+`</div></div>`;
+ if(q.type==='listen')setTimeout(()=>speak(q.say),400);
+}
+function pick(j){
+ if(Q.lock)return;const q=Q.qs[Q.i];const o=q.opts[j];const el=$('o'+j);
+ if(o.ok){Q.lock=true;Q.ok++;el.classList.add('ok');beep('ok');addStars(1);S.words++;save();speak(o.t);confetti(8);setTimeout(next,1300)}
+ else{el.classList.add('no');beep('no')}
+}
+function next(){Q.i++;if(Q.i>=Q.qs.length)return finish();quiz()}
+function finish(){
+ const n=Q.qs.length,ok=Q.ok;const st=ok===n?3:ok>=n*.7?2:ok>=n*.4?1:0;S.games++;
+ if(Q.o.letter!=null){const c=LET[Q.o.letter].ch;if(st>(S.best[c]||0))S.best[c]=st}
+ const bonus=st*2;addStars(bonus);save();if(st>=2){confetti(50);beep('win')}
+ const msg=st===3?'ممتاز جداً! جميع إجاباتك صحيحة 🏆':st===2?'رائع! أنت تتقدّم بسرعة 🌟':st===1?'جيد! مع التدريب ستصبح أفضل 💪':'لا بأس! حاول مرة أخرى وستنجح 🌈';sayText=msg;
+ app.innerHTML=topbar('home')+mascot(msg)+`<div class="card" style="text-align:center"><div style="font-size:70px">${'⭐'.repeat(st)||'🌱'}</div><div class="q">أجبتَ ${ok} من ${n} بشكل صحيح</div><div style="font-weight:900;color:var(--p)">+${bonus+ok} نجمة ⭐</div></div><div class="grid g2" style="margin-top:14px"><button class="btn c3" onclick="startQuiz(Q.o)"><span class="em">🔁</span>العب مرة أخرى</button><button class="btn c5" onclick="go('${Q.o.letter!=null?'map':'games'}')"><span class="em">🏠</span>رجوع</button></div>`;
+ speak(msg);
+}
+
+/* ===== رتّب الحروف ===== */
+let U_={};
+function unscr(){
+ let w;if(view.letter!=null)w=rnd(LET[view.letter].w);else w=rnd(ALLW);
+ const letters=[...strip(w.t)].filter(x=>x.trim());
+ U_={w,letters,order:[],bank:shuf(letters.map((x,i)=>({x,i,used:false}))),lock:false};
+ if(letters.length>7&&Math.random()<.9){const ok=ALLW.filter(a=>strip(a.t).length<=6);U_.w=rnd(ok);return unscr2()}
+ unscr2();
+}
+function unscr2(){const w=U_.w;U_.letters=[...strip(w.t)].filter(x=>x.trim());U_.order=[];U_.bank=shuf(U_.letters.map((x,i)=>({x,i,used:false})));drawU()}
+function drawU(){
+ const w=U_.w;sayText='رتّب الحروف لتكوّن اسم الصورة! اضغط على الحروف بالترتيب 🧩';
+ const slots=U_.letters.map((_,k)=>`<div class="slot">${U_.order[k]?U_.order[k].x:''}</div>`).join('');
+ app.innerHTML=topbar(view.letter!=null?'letter':'games').replace("go('letter')",`go('letter',{i:${view.letter}})`)+mascot(sayText)+`<div class="card" style="text-align:center"><div style="font-size:110px;line-height:1.1">${w.e}</div><button class="back" style="background:#ede9fe;color:var(--p);border-color:#c4b5fd" onclick="speak('${w.t}')">🔊 استمع</button>
+ <div class="tiles" style="margin-top:12px">${slots}</div><div class="tiles">`+U_.bank.map((b,k)=>`<button class="tile" style="${b.used?'opacity:.25':''}" onclick="tileTap(${k})">${b.x}</button>`).join('')+`</div>
+ <div class="grid g2" style="margin-top:8px"><button class="btn c6" onclick="U_.order=[];U_.bank.forEach(b=>b.used=false);drawU()">↩️ ابدأ من جديد</button><button class="btn c5" onclick="unscr()">⏭️ كلمة أخرى</button></div></div>`;
+}
+function tileTap(k){
+ const b=U_.bank[k];if(b.used||U_.lock)return;b.used=true;U_.order.push(b);beep('tap');
+ if(U_.order.length===U_.letters.length){const got=U_.order.map(o=>o.x).join('');
+  if(got===U_.letters.join('')){U_.lock=true;beep('win');confetti(30);addStars(2);speak(U_.w.t);say(rnd(CHEER));drawU();setTimeout(()=>{U_.lock=false;unscr()},1800);return}
+  else{beep('no');setTimeout(()=>{U_.order=[];U_.bank.forEach(b=>b.used=false);drawU();say('حاول مرة أخرى! ركّز في الأصوات 🔊')},600)}}
+ drawU();
+}
+
+/* ===== البطاقات ===== */
+let CF={list:[],i:0,flip:false};
+function cards(){
+ if(view.u!=null&&view.u>=-1&&!view.started){
+  sayText='اختر وحدة لتراجع كلماتها بالبطاقات. اضغط على البطاقة لتقلبها!';
+  app.innerHTML=topbar('home')+mascot(sayText)+`<div class="grid g2"><button class="btn c1" onclick="startCards(-1)"><span class="em">🌈</span>كل الكلمات</button>`+UNITS.map((U,i)=>`<button class="btn" style="background:${U.c}" onclick="startCards(${i})"><span class="em">${U.e}</span>${U.n.split(': ')[1]}</button>`).join('')+`</div>`;return}
+ const w=CF.list[CF.i];
+ app.innerHTML=topbar('cards').replace("go('cards')","go('cards',{u:-1})")+`<div style="color:#fff;font-weight:900;text-align:center;margin-bottom:8px"><span dir="ltr">${CF.i+1} / ${CF.list.length}</span></div>
+ <div class="fc ${CF.flip?'flip':''}" onclick="CF.flip=!CF.flip;if(CF.flip)speak(CF.list[CF.i].t);render()"><div><div class="f"><div class="e">${w.e}</div><div style="font-weight:700;color:#a855f7;margin-top:8px">اضغط لتقلب البطاقة 👆</div></div><div class="bk"><div class="t">${w.t}</div><div style="font-size:70px">${w.e}</div></div></div></div>
+ <div class="grid g3" style="margin-top:16px"><button class="btn c5" onclick="cardMove(-1)">➜ السابقة</button><button class="btn c4" onclick="speak(CF.list[CF.i].t)">🔊</button><button class="btn c3" onclick="cardMove(1)">التالية ⬅</button></div>`;
+}
+function startCards(u){const w=u<0?ALLW:[];if(u>=0){LET.filter(L=>L.u===u).forEach(L=>L.w.forEach(x=>{if(!w.find(a=>a.t===x.t))w.push(x)}))}CF={list:shuf(w),i:0,flip:false};view={n:'cards',u,started:1};render()}
+function cardMove(d){CF.i=(CF.i+d+CF.list.length)%CF.list.length;CF.flip=false;if(d>0){S.words++;save()}render()}
+
+/* ===== دروس خاصة ===== */
+function special(){
+ const ex=a=>`<div class="sp-ex">`+a.map(x=>`<span onclick="speak('${x}',.7)">${x}</span>`).join('')+`</div>`;
+ sayText='هذه دروس تأتي في كتابك بعد الحروف. اضغط على أي كلمة لتسمعها!';
+ app.innerHTML=topbar('home')+mascot(sayText)+`
+ <div class="card" style="margin-bottom:14px"><h3 style="margin:0">التنوين 🎈</h3><p>التنوين صوت «ن» ساكنة يأتي في آخر الكلمة.</p>
+  <b>تنوين الضم (ـٌ):</b>${ex(['كِتَابٌ','قَلَمٌ','بَابٌ','وَلَدٌ'])}<b>تنوين الفتح (ـً):</b>${ex(['كِتَابًا','قَلَمًا','بَابًا','وَلَدًا'])}<b>تنوين الكسر (ـٍ):</b>${ex(['كِتَابٍ','قَلَمٍ','بَابٍ','وَلَدٍ'])}</div>
+ <div class="card" style="margin-bottom:14px"><h3 style="margin:0">الشدّة (ـّ) 💪</h3><p>الشدّة تعني أن الحرف يُنطق مرتين.</p>${ex(['جَدّ','أُمّ','سُلَّم','حَمَّام','مُعَلِّم'])}</div>
+ <div class="card" style="margin-bottom:14px"><h3 style="margin:0">اللام الشمسية والقمرية ☀️🌙</h3><p>في اللام الشمسية لا نسمع «ل»، وفي القمرية نسمعها.</p><b>شمسية ☀️</b>${ex(['الشَّمْس','النَّار','الدَّار','الرَّجُل'])}<b>قمرية 🌙</b>${ex(['الْقَمَر','الْبَاب','الْكِتَاب','الْوَلَد'])}</div>
+ <div class="card"><h3 style="margin:0">أناشيد الكتاب 🎵</h3><p style="margin:4px 0">• ماما بابا — صفحة ٣٠<br>• مدرستي — صفحة ٤٨<br>• نحن أطفال العراق — صفحة ٧٠<br>• نغني — صفحة ١٠٨<br>• الحاسوب — صفحة ١٢٨</p><p style="font-size:16px;color:#7c3aed;font-weight:700">افتح كتابك وغنِّها مع معلمتك أو أسرتك 💜</p></div>`;
+}
+/* ===== الأوسمة ===== */
+function badges(){
+ const dn=Object.keys(S.done).length,gold=Object.values(S.best).filter(x=>x>=2).length;
+ const B=[['🌱','أول خطوة',dn>=1],['📚','10 حروف',dn>=10],['🧠','كل الحروف',dn>=LET.length],['⭐','20 نجمة',S.stars>=20],['🌟','100 نجمة',S.stars>=100],['🏅','5 ألعاب',S.games>=5],['🥇','5 حروف ذهبية',gold>=5],['🔥','يومان متتاليان',streak()>=2],['👑','أمير القراءة',S.stars>=160],['🏆','بطل القراءة',S.stars>=260],['🗣️','50 كلمة',S.words>=50],['🚀','200 كلمة',S.words>=200]];
+ sayText=`لديك ${B.filter(b=>b[2]).length} من ${B.length} أوسمة. هيا نجمع الباقي! 🏆`;
+ app.innerHTML=topbar('home')+mascot(sayText)+`<div class="grid g3">`+B.map(b=>`<div class="badge ${b[2]?'':'off'}"><div class="e">${b[0]}</div><div class="t">${b[1]}</div></div>`).join('')+`</div>
+ <div class="card" style="margin-top:16px;text-align:center;font-weight:900;font-size:20px">حروف تعلّمتها: ${dn} / ${LET.length}<br>ألعاب لعبتها: ${S.games}<br>مستواك: ${level()[2]} ${level()[1]}</div>`;
+}
+
+/* ===== النوافذ ===== */
+function modal(h){const m=document.createElement('div');m.className='modal';m.onclick=e=>{if(e.target===m)m.remove()};m.innerHTML=`<div class="card">${h}<button class="btn c5" style="width:100%;margin-top:12px" onclick="this.closest('.modal').remove()">إغلاق</button></div>`;document.body.appendChild(m)}
+function about(){modal(`<h3 style="margin:0 0 6px">💜 من نحن</h3><p>تطبيق «قراءتي الجديدة» مصمَّم بحبّ لـ <b>آدم محمد عبد الله</b> ليحبّ القراءة ويتعلّم الحروف باللعب، اعتماداً على كتاب «قراءتي الجديدة» للصف الأول الابتدائي — وزارة التربية العراقية.</p><p style="text-align:center;font-weight:900;font-size:22px;color:#7c3aed">علي الصفار .. دعم لبراعم العراق 🌱</p>`)}
+function invite(){const url=location.href;const txt='تعال نتعلّم القراءة مع تطبيق «قراءتي الجديدة» للصف الأول! '+url;let ok=false;try{navigator.clipboard.writeText(txt).then(()=>modal('<h3 style="margin:0">📣 تم نسخ الرسالة!</h3><p>الصقها في واتساب أو أي تطبيق وأرسلها لصديقك.</p>'),()=>modal(inv(txt)));ok=true}catch(e){}if(!ok)modal(inv(txt))}
+const inv=t=>`<h3 style="margin:0">📣 ادعُ صديقاً</h3><p>انسخ هذه الرسالة وأرسلها:</p><p style="background:#f3e8ff;border-radius:14px;padding:10px;user-select:text;word-break:break-all;font-size:16px">${t}</p>`;
+function installInfo(){modal(`<h3 style="margin:0">📲 ضع التطبيق على شاشتك</h3><p><b>أندرويد (كروم):</b> اضغط ⋮ ثم «إضافة إلى الشاشة الرئيسية».<br><b>آيفون (سفاري):</b> اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».<br><b>الحاسوب:</b> اضغط على أيقونة التثبيت في شريط العنوان.</p>`)}
+
+/* نجوم الخلفية */
+(function(){const s=$('sky');for(let i=0;i<34;i++){const e=document.createElement('i');e.textContent=['✦','★','✧','•'][i%4];e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';e.style.fontSize=(10+Math.random()*16)+'px';e.style.animationDelay=Math.random()*3+'s';s.appendChild(e)}})();
+render();
+</script>
+</body>
+</html>

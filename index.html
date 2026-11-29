@@ -152,8 +152,30 @@ function exWord(L,k){/* k: 0 فتحة،1 ضمة،2 كسرة،3 با،4 بو،5 �
   if(k===4&&m===M[1]&&nx==='و')return w;
   if(k===5&&m===M[2]&&nx==='ي')return w}
  return null}
-function sayLetter(i){const L=LET[i];const nm=NAMES[L.ch]||L.name;const w=L.w.find(x=>(L.ch==='أ'?/[أإآ]/.test(x.t[0]):x.t[0]===L.ch))||L.w[0];speak(nm+' . كَمَا فِي . '+w.t,.75)}
-function saySyl(i,k){const L=LET[i];const w=exWord(L,k);const labels=['فتحة','ضمة','كسرة','مدّ بالألف','مدّ بالواو','مدّ بالياء'];if(w)speak(w.t,.7);else{const c=L.ch,S=c==='أ'?['أَ','أُ','إِ','أَا','أُو','إِي']:[c+'َ',c+'ُ',c+'ِ',c+'َا',c+'ُو',c+'ِي'];speak(S[k],.55)}}
+function sayLetter(i){const L=LET[i];const nm=NAMES[L.ch]||L.name;const w=L.w.find(x=>(L.ch==='أ'?/[أإآ]/.test(x.t[0]):x.t[0]===L.ch))||L.w[0];play('L:'+L.ch,nm+' . كَمَا فِي . '+w.t,.75)}
+function saySyl(i,k){const L=LET[i];const w=exWord(L,k);const labels=['فتحة','ضمة','كسرة','مدّ بالألف','مدّ بالواو','مدّ بالياء'];if(REC['S:'+L.ch+k]||recMode){play('S:'+L.ch+k,(L.ch==='أ'?['أَ','أُ','إِ','أَا','أُو','إِي']:[L.ch+'َ',L.ch+'ُ',L.ch+'ِ',L.ch+'َا',L.ch+'ُو',L.ch+'ِي'])[k],.6)}else if(w)sw(w.t);else{const c=L.ch,S=c==='أ'?['أَ','أُ','إِ','أَا','أُو','إِي']:[c+'َ',c+'ُ',c+'ِ',c+'َا',c+'ُو',c+'ِي'];speak(S[k],.55)}}
+
+
+/* ===== الأصوات المسجّلة (صوتك أنت) ===== */
+const REC={};let recMode=false,idb=null;
+try{const rq=indexedDB.open('adam_audio',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('a');rq.onsuccess=()=>{idb=rq.result;const tx=idb.transaction('a').objectStore('a');tx.openCursor().onsuccess=e=>{const c=e.target.result;if(c){REC[c.key]=URL.createObjectURL(c.value);c.continue()}}}}catch(e){}
+function dbPut(k,blob){try{idb.transaction('a','readwrite').objectStore('a').put(blob,k)}catch(e){}}
+function dbDel(k){try{idb.transaction('a','readwrite').objectStore('a').delete(k)}catch(e){}}
+function play(key,text,rate){if(recMode){return recModal(key,text)}if(REC[key]){try{speechSynthesis.cancel()}catch(e){}const a=new Audio(REC[key]);a.play().catch(()=>speak(text,rate));return}speak(text,rate)}
+const sw=t=>{const m=recMode;if(view.n!=='letter')recMode=false;play('W:'+strip(t),t);recMode=m};
+let MR=null,MB=null,MK='';
+function recModal(key,text){if(key[0]==='L')text=NAMES[key.slice(2)]||text;MK=key;MB=null;const has=!!REC[key];
+ modal(`<h3 style="margin:0 0 6px">🎙️ سجّل صوتك: ${text}</h3><p style="font-size:17px;margin:4px 0">اضغط «ابدأ»، انطق بوضوح، ثم «إيقاف». ${has?'<b>يوجد تسجيل محفوظ لهذا العنصر.</b>':''}</p>
+ <div class="grid g2"><button class="btn c3" id="rb1" onclick="recStart()">⏺️ ابدأ</button><button class="btn c1" id="rb2" onclick="recStop()" disabled>⏹️ إيقاف</button></div>
+ <div class="grid g2" style="margin-top:10px"><button class="btn c2" onclick="recPrev()">▶️ استمع</button><button class="btn c4" onclick="recSave()">💾 احفظ</button></div>
+ ${has?`<button class="btn c6" style="width:100%;margin-top:10px" onclick="recDel()">🗑️ احذف تسجيلي</button>`:''}<p id="rmsg" style="font-weight:700;color:#7c3aed;min-height:26px"></p>`)}
+async function recStart(){try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];MR=new MediaRecorder(st);MR.ondataavailable=e=>ch.push(e.data);MR.onstop=()=>{MB=new Blob(ch,{type:MR.mimeType||'audio/webm'});st.getTracks().forEach(t=>t.stop());$('rmsg').textContent='تم التسجيل ✅ استمع ثم احفظ'};MR.start();$('rb1').disabled=true;$('rb2').disabled=false;$('rmsg').textContent='🔴 جارٍ التسجيل...'}catch(e){$('rmsg').textContent='تعذّر فتح الميكروفون. اسمح للمتصفح باستخدامه.'}}
+function recStop(){try{MR.stop()}catch(e){}$('rb1').disabled=false;$('rb2').disabled=true}
+function recPrev(){if(MB){new Audio(URL.createObjectURL(MB)).play()}else if(REC[MK]){new Audio(REC[MK]).play()}}
+function recSave(){if(!MB){$('rmsg').textContent='سجّل أولاً.';return}dbPut(MK,MB);REC[MK]=URL.createObjectURL(MB);$('rmsg').textContent='تم الحفظ 🎉';beep('ok')}
+function recDel(){dbDel(MK);delete REC[MK];document.querySelector('.modal').remove()}
+function toggleRec(){recMode=!recMode;render();say(recMode?'وضع التسجيل شغّال 🎙️ اضغط على أي حرف أو كلمة لتسجّل صوتك':'')}
+function noVoiceNote(){let ok=false;try{ok=speechSynthesis.getVoices().some(v=>/^ar/i.test(v.lang))}catch(e){}return ok?'':`<div class="card" style="margin-bottom:12px;font-size:17px;font-weight:700;background:#fff7ed"><div style="font-size:20px">🔇 لا يوجد صوت عربي في هذا الجهاز</div>لذلك قد لا يُسمع نطق الحروف. الحل: اضغط «وضع التسجيل» داخل أي حرف وسجّل صوتك، فيُنطق التطبيق بصوتك أنت.</div>`}
 
 /* ===== الحالة والحفظ ===== */
 let S={stars:0,days:[],done:{},best:{},games:0,words:0};
@@ -216,7 +238,7 @@ function letter(){
   syl=`<div class="card" style="margin-bottom:14px"><div class="q" style="font-size:22px">اضغط على المقطع لتسمع كلمة تبدأ به 🔊</div><div class="syl">`+k.map((x,j)=>{const ew=exWord(L,j);return `<button onclick="saySyl(${L.i},${j})">${x}<small style="display:block;font-size:15px;font-weight:700;color:#6b21a8;min-height:20px">${ew?ew.t+' '+ew.e:''}</small></button>`}).join('')+`</div></div>`}
  const info=c==='ة'?`<p style="font-size:20px;font-weight:700;text-align:center;margin:4px 0">التاء المربوطة تأتي في آخر الكلمة: مدرسةٌ، وردةٌ، سمكةٌ</p>`:'';
  sayText=`هذا حرف «${L.name}». اضغط على الحرف لتسمع اسمه، ثم على الصور لتسمع الكلمات!`;
- app.innerHTML=topbar('map')+mascot(sayText)+`<div class="card" style="margin-bottom:14px;background:linear-gradient(#fff,#fdf4ff)">
+ app.innerHTML=topbar('map')+mascot(sayText)+noVoiceNote()+`<button class="btn ${recMode?'c1':'c5'}" style="width:100%;margin-bottom:12px;flex-direction:row;gap:8px" onclick="toggleRec()">🎙️ وضع التسجيل: ${recMode?'شغّال (اضغط لإيقافه)':'مطفأ'}</button><div class="card" style="margin-bottom:14px;background:linear-gradient(#fff,#fdf4ff)">
   <div class="big" onclick="sayLetter(${L.i});beep('tap')">${dispCh(L)}</div>${info}
   <div style="text-align:center;font-weight:900;font-size:22px">${L.name} — ${U.e} ${U.n.split(': ')[1]}</div></div>`+syl+
   `<h2>كلمات فيها حرف ${dispCh(L)}</h2><div class="words">`+L.w.map((w,j)=>`<div class="w" onclick="sayWord(${L.i},${j},this)"><div class="e">${w.e}</div><div class="t">${hl(w.t,c)}</div></div>`).join('')+`</div>
@@ -225,7 +247,7 @@ function letter(){
  if(!S.done[c]){S.done[c]=1;S.words+=0;save()}
 }
 function hl(t,c){const out=[];const ch=c==='أ'?/[أإآ]/:new RegExp(c);let seen=false;return [...t].map(x=>{if(ch.test(x)&&!seen){seen=true;return `<mark>${x}</mark>`}return x}).join('')}
-function sayWord(i,j,el){const w=LET[i].w[j];speak(w.t);beep('tap');if(el){el.style.borderColor='#c026d3';setTimeout(()=>el.style.borderColor='transparent',600)}}
+function sayWord(i,j,el){const w=LET[i].w[j];sw(w.t);beep('tap');if(el){el.style.borderColor='#c026d3';setTimeout(()=>el.style.borderColor='transparent',600)}}
 
 /* ===== الألعاب ===== */
 let GS={count:10,type:'mix'};
@@ -254,13 +276,13 @@ function quiz(){
  const q=Q.qs[Q.i];Q.lock=false;
  sayText=rnd(['فكّر جيداً! أنت قادر 💪','خذ وقتك يا بطل 🌈','أنا أصدّق بك! ⭐']);
  app.innerHTML=topbar('home')+`<div class="bar"><i style="width:${Q.i/Q.qs.length*100}%"></i></div><div style="color:#fff;font-weight:900;text-align:center">السؤال ${Q.i+1} من ${Q.qs.length} • ✅ ${Q.ok}</div>
- <div class="card" style="margin-top:8px"><div class="q">${q.prompt}</div>${q.type==='listen'?`<div style="text-align:center;margin-bottom:12px"><button class="btn c2" style="display:inline-flex;padding:10px 26px" onclick="speak(Q.qs[Q.i].say)"><span class="em">🔊</span>أعِد الكلمة</button></div>`:''}
+ <div class="card" style="margin-top:8px"><div class="q">${q.prompt}</div>${q.type==='listen'?`<div style="text-align:center;margin-bottom:12px"><button class="btn c2" style="display:inline-flex;padding:10px 26px" onclick="sw(Q.qs[Q.i].say)"><span class="em">🔊</span>أعِد الكلمة</button></div>`:''}
  <div class="opts">`+q.opts.map((o,j)=>`<button class="opt" id="o${j}" onclick="pick(${j})">${q.mode==='emoji'?`<span class="e">${o.e}</span>`:q.mode==='both'?`<span class="e">${o.e}</span>${o.t}`:o.t}</button>`).join('')+`</div></div>`;
- if(q.type==='listen')setTimeout(()=>speak(q.say),400);
+ if(q.type==='listen')setTimeout(()=>sw(q.say),400);
 }
 function pick(j){
  if(Q.lock)return;const q=Q.qs[Q.i];const o=q.opts[j];const el=$('o'+j);
- if(o.ok){Q.lock=true;Q.ok++;el.classList.add('ok');beep('ok');addStars(1);S.words++;save();speak(o.t);confetti(8);setTimeout(next,1300)}
+ if(o.ok){Q.lock=true;Q.ok++;el.classList.add('ok');beep('ok');addStars(1);S.words++;save();sw(o.t);confetti(8);setTimeout(next,1300)}
  else{el.classList.add('no');beep('no')}
 }
 function next(){Q.i++;if(Q.i>=Q.qs.length)return finish();quiz()}
@@ -286,14 +308,14 @@ function unscr2(){const w=U_.w;U_.letters=[...strip(w.t)].filter(x=>x.trim());U_
 function drawU(){
  const w=U_.w;sayText='رتّب الحروف لتكوّن اسم الصورة! اضغط على الحروف بالترتيب 🧩';
  const slots=U_.letters.map((_,k)=>`<div class="slot">${U_.order[k]?U_.order[k].x:''}</div>`).join('');
- app.innerHTML=topbar(view.letter!=null?'letter':'games').replace("go('letter')",`go('letter',{i:${view.letter}})`)+mascot(sayText)+`<div class="card" style="text-align:center"><div style="font-size:110px;line-height:1.1">${w.e}</div><button class="back" style="background:#ede9fe;color:var(--p);border-color:#c4b5fd" onclick="speak('${w.t}')">🔊 استمع</button>
+ app.innerHTML=topbar(view.letter!=null?'letter':'games').replace("go('letter')",`go('letter',{i:${view.letter}})`)+mascot(sayText)+`<div class="card" style="text-align:center"><div style="font-size:110px;line-height:1.1">${w.e}</div><button class="back" style="background:#ede9fe;color:var(--p);border-color:#c4b5fd" onclick="sw('${w.t}')">🔊 استمع</button>
  <div class="tiles" style="margin-top:12px">${slots}</div><div class="tiles">`+U_.bank.map((b,k)=>`<button class="tile" style="${b.used?'opacity:.25':''}" onclick="tileTap(${k})">${b.x}</button>`).join('')+`</div>
  <div class="grid g2" style="margin-top:8px"><button class="btn c6" onclick="U_.order=[];U_.bank.forEach(b=>b.used=false);drawU()">↩️ ابدأ من جديد</button><button class="btn c5" onclick="unscr()">⏭️ كلمة أخرى</button></div></div>`;
 }
 function tileTap(k){
  const b=U_.bank[k];if(b.used||U_.lock)return;b.used=true;U_.order.push(b);beep('tap');
  if(U_.order.length===U_.letters.length){const got=U_.order.map(o=>o.x).join('');
-  if(got===U_.letters.join('')){U_.lock=true;beep('win');confetti(30);addStars(2);speak(U_.w.t);say(rnd(CHEER));drawU();setTimeout(()=>{U_.lock=false;unscr()},1800);return}
+  if(got===U_.letters.join('')){U_.lock=true;beep('win');confetti(30);addStars(2);sw(U_.w.t);say(rnd(CHEER));drawU();setTimeout(()=>{U_.lock=false;unscr()},1800);return}
   else{beep('no');setTimeout(()=>{U_.order=[];U_.bank.forEach(b=>b.used=false);drawU();say('حاول مرة أخرى! ركّز في الأصوات 🔊')},600)}}
  drawU();
 }
@@ -306,8 +328,8 @@ function cards(){
   app.innerHTML=topbar('home')+mascot(sayText)+`<div class="grid g2"><button class="btn c1" onclick="startCards(-1)"><span class="em">🌈</span>كل الكلمات</button>`+UNITS.map((U,i)=>`<button class="btn" style="background:${U.c}" onclick="startCards(${i})"><span class="em">${U.e}</span>${U.n.split(': ')[1]}</button>`).join('')+`</div>`;return}
  const w=CF.list[CF.i];
  app.innerHTML=topbar('cards').replace("go('cards')","go('cards',{u:-1})")+`<div style="color:#fff;font-weight:900;text-align:center;margin-bottom:8px"><span dir="ltr">${CF.i+1} / ${CF.list.length}</span></div>
- <div class="fc ${CF.flip?'flip':''}" onclick="CF.flip=!CF.flip;if(CF.flip)speak(CF.list[CF.i].t);render()"><div><div class="f"><div class="e">${w.e}</div><div style="font-weight:700;color:#a855f7;margin-top:8px">اضغط لتقلب البطاقة 👆</div></div><div class="bk"><div class="t">${w.t}</div><div style="font-size:70px">${w.e}</div></div></div></div>
- <div class="grid g3" style="margin-top:16px"><button class="btn c5" onclick="cardMove(-1)">➜ السابقة</button><button class="btn c4" onclick="speak(CF.list[CF.i].t)">🔊</button><button class="btn c3" onclick="cardMove(1)">التالية ⬅</button></div>`;
+ <div class="fc ${CF.flip?'flip':''}" onclick="CF.flip=!CF.flip;if(CF.flip)sw(CF.list[CF.i].t);render()"><div><div class="f"><div class="e">${w.e}</div><div style="font-weight:700;color:#a855f7;margin-top:8px">اضغط لتقلب البطاقة 👆</div></div><div class="bk"><div class="t">${w.t}</div><div style="font-size:70px">${w.e}</div></div></div></div>
+ <div class="grid g3" style="margin-top:16px"><button class="btn c5" onclick="cardMove(-1)">➜ السابقة</button><button class="btn c4" onclick="sw(CF.list[CF.i].t)">🔊</button><button class="btn c3" onclick="cardMove(1)">التالية ⬅</button></div>`;
 }
 function startCards(u){const w=u<0?ALLW:[];if(u>=0){LET.filter(L=>L.u===u).forEach(L=>L.w.forEach(x=>{if(!w.find(a=>a.t===x.t))w.push(x)}))}CF={list:shuf(w),i:0,flip:false};view={n:'cards',u,started:1};render()}
 function cardMove(d){CF.i=(CF.i+d+CF.list.length)%CF.list.length;CF.flip=false;if(d>0){S.words++;save()}render()}

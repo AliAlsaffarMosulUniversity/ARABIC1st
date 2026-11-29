@@ -141,6 +141,20 @@ const norm=s=>strip(s).replace(/[إأآٱ]/g,'ا');
 function has(w,ch){const s=strip(w);if(ch==='أ')return /[أإآ]/.test(s);return s.includes(ch)}
 const dispCh=L=>L.ch==='ه'?'هـ':L.ch;
 
+
+const NAMES={'ب':'بَاء','م':'مِيم','د':'دَال','ف':'فَاء','ر':'رَاء','س':'سِين','ن':'نُون','ت':'تَاء','ة':'تَاءٌ مَرْبُوطَة','و':'وَاو','ي':'يَاء','ق':'قَاف','ل':'لَام','ط':'طَاء','ع':'عَيْن','ح':'حَاء','ش':'شِين','ز':'زَاي','ج':'جِيم','ص':'صَاد','أ':'هَمْزَة','ض':'ضَاد','خ':'خَاء','ث':'ثَاء','ك':'كَاف','غ':'غَيْن','ه':'هَاء','ذ':'ذَال','ظ':'ظَاء'};
+function exWord(L,k){/* k: 0 فتحة،1 ضمة،2 كسرة،3 با،4 بو،5 بي */
+ const M=['\u064E','\u064F','\u0650'];
+ for(const w of L.w){const t=w.t;const c0=t[0];const ok=L.ch==='أ'?/[أإآ]/.test(c0):c0===L.ch;if(!ok)continue;
+  let r=t.slice(1);const m=r[0];const rest=strip(r.replace(/^[\u064B-\u0652]/,''));const nx=rest[0]||'';
+  if(k<3){if(m===M[k]&&!(k===0&&nx==='ا')&&!(k===1&&nx==='و'&&false)&&!(k===2&&nx==='ي'&&false))return w}
+  if(k===3&&m===M[0]&&nx==='ا')return w;
+  if(k===4&&m===M[1]&&nx==='و')return w;
+  if(k===5&&m===M[2]&&nx==='ي')return w}
+ return null}
+function sayLetter(i){const L=LET[i];const nm=NAMES[L.ch]||L.name;const w=L.w.find(x=>(L.ch==='أ'?/[أإآ]/.test(x.t[0]):x.t[0]===L.ch))||L.w[0];speak(nm+' . كَمَا فِي . '+w.t,.75)}
+function saySyl(i,k){const L=LET[i];const w=exWord(L,k);const labels=['فتحة','ضمة','كسرة','مدّ بالألف','مدّ بالواو','مدّ بالياء'];if(w)speak(w.t,.7);else{const c=L.ch,S=c==='أ'?['أَ','أُ','إِ','أَا','أُو','إِي']:[c+'َ',c+'ُ',c+'ِ',c+'َا',c+'ُو',c+'ِي'];speak(S[k],.55)}}
+
 /* ===== الحالة والحفظ ===== */
 let S={stars:0,days:[],done:{},best:{},games:0,words:0};
 try{const x=localStorage.getItem('adam_read_v1');if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
@@ -153,7 +167,7 @@ function addStars(n){const b=level()[1];S.stars+=n;save();const a=level()[1];if(
 
 /* ===== الصوت والنطق ===== */
 let AC;function beep(t){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const seq={ok:[[660,.1],[880,.15]],no:[[220,.2]],win:[[523,.12],[659,.12],[784,.12],[1047,.3]],tap:[[500,.05]]}[t]||[];let at=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=t==='no'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,at);g.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(g);g.connect(AC.destination);o.start(at);o.stop(at+d);at+=d*.9})}catch(e){}}
-let voice=null;function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^ar/i.test(x.lang));voice=v.find(x=>/SA|EG|AE/i.test(x.lang))||v[0]||null}catch(e){}}
+let voice=null;function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^ar/i.test(x.lang));const pref=/google|majed|hoda|naayf|laila|maged|tarik|salma|zariyah|shakir|hamed/i;voice=v.find(x=>pref.test(x.name)&&/SA/i.test(x.lang))||v.find(x=>pref.test(x.name))||v.find(x=>/SA/i.test(x.lang))||v[0]||null}catch(e){}}
 try{speechSynthesis.onvoiceschanged=pickVoice;pickVoice()}catch(e){}
 function speak(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(voice)u.voice=voice;u.rate=rate||.8;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
 function confetti(n){const E=['⭐','🎉','✨','💜','🌟','🎈','🍬'];for(let i=0;i<(n||30);i++){const s=document.createElement('div');s.className='fall';s.textContent=E[i%E.length];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.8+'s';s.style.fontSize=(20+Math.random()*24)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),3500)}}
@@ -199,11 +213,11 @@ function letter(){
  let syl='';
  if(c==='ة'){syl=''}else{
   const k=c==='أ'?['أَ','أُ','إِ','أَا','أُو','إِي']:[c+'َ',c+'ُ',c+'ِ',c+'َا',c+'ُو',c+'ِي'];
-  syl=`<div class="card" style="margin-bottom:14px"><div class="q" style="font-size:22px">اضغط على كل مقطع واستمع إليه 🔊</div><div class="syl">`+k.map(x=>`<button onclick="speak('${x}',.6)">${x}</button>`).join('')+`</div></div>`}
+  syl=`<div class="card" style="margin-bottom:14px"><div class="q" style="font-size:22px">اضغط على المقطع لتسمع كلمة تبدأ به 🔊</div><div class="syl">`+k.map((x,j)=>{const ew=exWord(L,j);return `<button onclick="saySyl(${L.i},${j})">${x}<small style="display:block;font-size:15px;font-weight:700;color:#6b21a8;min-height:20px">${ew?ew.t+' '+ew.e:''}</small></button>`}).join('')+`</div></div>`}
  const info=c==='ة'?`<p style="font-size:20px;font-weight:700;text-align:center;margin:4px 0">التاء المربوطة تأتي في آخر الكلمة: مدرسةٌ، وردةٌ، سمكةٌ</p>`:'';
  sayText=`هذا حرف «${L.name}». اضغط على الحرف لتسمع اسمه، ثم على الصور لتسمع الكلمات!`;
  app.innerHTML=topbar('map')+mascot(sayText)+`<div class="card" style="margin-bottom:14px;background:linear-gradient(#fff,#fdf4ff)">
-  <div class="big" onclick="speak('${L.name.replace(/ \(.*\)/,'')}');beep('tap')">${dispCh(L)}</div>${info}
+  <div class="big" onclick="sayLetter(${L.i});beep('tap')">${dispCh(L)}</div>${info}
   <div style="text-align:center;font-weight:900;font-size:22px">${L.name} — ${U.e} ${U.n.split(': ')[1]}</div></div>`+syl+
   `<h2>كلمات فيها حرف ${dispCh(L)}</h2><div class="words">`+L.w.map((w,j)=>`<div class="w" onclick="sayWord(${L.i},${j},this)"><div class="e">${w.e}</div><div class="t">${hl(w.t,c)}</div></div>`).join('')+`</div>
   <div class="grid g2" style="margin-top:18px"><button class="btn c3" onclick="startQuiz({letter:${L.i},count:5,type:'mix'})"><span class="em">🎯</span>تحدَّ نفسك</button><button class="btn c6" onclick="go('unscr',{letter:${L.i}})"><span class="em">🧩</span>رتّب الحروف</button></div>

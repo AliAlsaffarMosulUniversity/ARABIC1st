@@ -175,7 +175,7 @@ function recPrev(){if(MB){new Audio(URL.createObjectURL(MB)).play()}else if(REC[
 function recSave(){if(!MB){$('rmsg').textContent='سجّل أولاً.';return}dbPut(MK,MB);REC[MK]=URL.createObjectURL(MB);$('rmsg').textContent='تم الحفظ 🎉';beep('ok')}
 function recDel(){dbDel(MK);delete REC[MK];document.querySelector('.modal').remove()}
 function toggleRec(){recMode=!recMode;render();say(recMode?'وضع التسجيل شغّال 🎙️ اضغط على أي حرف أو كلمة لتسجّل صوتك':'')}
-function noVoiceNote(){let ok=false;try{ok=speechSynthesis.getVoices().some(v=>/^ar/i.test(v.lang))}catch(e){}return ok?'':`<div class="card" style="margin-bottom:12px;font-size:17px;font-weight:700;background:#fff7ed"><div style="font-size:20px">🔇 لا يوجد صوت عربي في هذا الجهاز</div>لذلك قد لا يُسمع نطق الحروف. الحل: اضغط «وضع التسجيل» داخل أي حرف وسجّل صوتك، فيُنطق التطبيق بصوتك أنت.</div>`}
+function noVoiceNote(){let ok=false;try{ok=speechSynthesis.getVoices().some(v=>/^ar/i.test(v.lang))}catch(e){}return ok?'':`<div class="card" style="margin-bottom:12px;font-size:17px;font-weight:700;background:#fff7ed"><div style="font-size:20px">🔊 النطق عبر الإنترنت</div>لا يوجد صوت عربي في هذا الجهاز، فيستخدم التطبيق صوت الإنترنت (يحتاج اتصالاً). إن لم تسمع شيئاً أو أردت صوتاً أجمل: اضغط «وضع التسجيل» وسجّل صوتك.</div>`}
 
 /* ===== الحالة والحفظ ===== */
 let S={stars:0,days:[],done:{},best:{},games:0,words:0};
@@ -191,7 +191,14 @@ function addStars(n){const b=level()[1];S.stars+=n;save();const a=level()[1];if(
 let AC;function beep(t){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const seq={ok:[[660,.1],[880,.15]],no:[[220,.2]],win:[[523,.12],[659,.12],[784,.12],[1047,.3]],tap:[[500,.05]]}[t]||[];let at=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=t==='no'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,at);g.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(g);g.connect(AC.destination);o.start(at);o.stop(at+d);at+=d*.9})}catch(e){}}
 let voice=null;function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^ar/i.test(x.lang));const pref=/google|majed|hoda|naayf|laila|maged|tarik|salma|zariyah|shakir|hamed/i;voice=v.find(x=>pref.test(x.name)&&/SA/i.test(x.lang))||v.find(x=>pref.test(x.name))||v.find(x=>/SA/i.test(x.lang))||v[0]||null}catch(e){}}
 try{speechSynthesis.onvoiceschanged=pickVoice;pickVoice()}catch(e){}
-function speak(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(voice)u.voice=voice;u.rate=rate||.8;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
+let curA=null;
+function speakDevice(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(voice)u.voice=voice;u.rate=rate||.8;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
+function speak(t,rate){
+ try{if(curA){curA.pause();curA=null}}catch(e){}
+ if(voice){speakDevice(t,rate);return}
+ /* لا يوجد صوت عربي في الجهاز: نستخدم صوت الإنترنت كما في تطبيقي الإنكليزية والفرنسية */
+ try{const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q='+encodeURIComponent(t.replace(/\s*\.\s*/g,'، '))+((rate&&rate<.65)?'&ttsspeed=0.5':''));curA=a;a.onerror=()=>speakDevice(t,rate);a.play().catch(()=>speakDevice(t,rate))}catch(e){speakDevice(t,rate)}
+}
 function confetti(n){const E=['⭐','🎉','✨','💜','🌟','🎈','🍬'];for(let i=0;i<(n||30);i++){const s=document.createElement('div');s.className='fall';s.textContent=E[i%E.length];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.8+'s';s.style.fontSize=(20+Math.random()*24)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),3500)}}
 const CHEER=['أحسنتَ يا آدم! 🌟','ممتاز! أنت رائع 👏','صحيح! يا لك من ذكي 🧠','برافو يا بطل! 🏅','عمل جميل! استمرّ 🚀','ما شاء الله عليك! 💜'];
 const TRY=['لا بأس، حاول مرة أخرى 💪','قريب جداً! ركّز قليلاً 🔍','المحاولة تصنع الأبطال 🌈'];

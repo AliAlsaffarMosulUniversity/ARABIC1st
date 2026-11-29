@@ -195,8 +195,7 @@ let curA=null;
 function speakDevice(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(voice)u.voice=voice;u.rate=rate||.8;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
 function speak(t,rate){
  try{if(curA){curA.pause();curA=null}}catch(e){}
- if(voice){speakDevice(t,rate);return}
- /* لا يوجد صوت عربي في الجهاز: نستخدم صوت الإنترنت كما في تطبيقي الإنكليزية والفرنسية */
+ /* صوت عربي عبر الإنترنت لجميع الأجهزة، وإن تعذّر فصوت الجهاز */
  try{const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q='+encodeURIComponent(t.replace(/\s*\.\s*/g,'، '))+((rate&&rate<.65)?'&ttsspeed=0.5':''));curA=a;a.onerror=()=>speakDevice(t,rate);a.play().catch(()=>speakDevice(t,rate))}catch(e){speakDevice(t,rate)}
 }
 function confetti(n){const E=['⭐','🎉','✨','💜','🌟','🎈','🍬'];for(let i=0;i<(n||30);i++){const s=document.createElement('div');s.className='fall';s.textContent=E[i%E.length];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.8+'s';s.style.fontSize=(20+Math.random()*24)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),3500)}}
@@ -245,7 +244,7 @@ function letter(){
   syl=`<div class="card" style="margin-bottom:14px"><div class="q" style="font-size:22px">اضغط على المقطع لتسمع كلمة تبدأ به 🔊</div><div class="syl">`+k.map((x,j)=>{const ew=exWord(L,j);return `<button onclick="saySyl(${L.i},${j})">${x}<small style="display:block;font-size:15px;font-weight:700;color:#6b21a8;min-height:20px">${ew?ew.t+' '+ew.e:''}</small></button>`}).join('')+`</div></div>`}
  const info=c==='ة'?`<p style="font-size:20px;font-weight:700;text-align:center;margin:4px 0">التاء المربوطة تأتي في آخر الكلمة: مدرسةٌ، وردةٌ، سمكةٌ</p>`:'';
  sayText=`هذا حرف «${L.name}». اضغط على الحرف لتسمع اسمه، ثم على الصور لتسمع الكلمات!`;
- app.innerHTML=topbar('map')+mascot(sayText)+noVoiceNote()+`<button class="btn ${recMode?'c1':'c5'}" style="width:100%;margin-bottom:12px;flex-direction:row;gap:8px" onclick="toggleRec()">🎙️ وضع التسجيل: ${recMode?'شغّال (اضغط لإيقافه)':'مطفأ'}</button><div class="card" style="margin-bottom:14px;background:linear-gradient(#fff,#fdf4ff)">
+ app.innerHTML=topbar('map')+mascot(sayText)+`<div class="card" style="margin-bottom:14px;background:linear-gradient(#fff,#fdf4ff)">
   <div class="big" onclick="sayLetter(${L.i});beep('tap')">${dispCh(L)}</div>${info}
   <div style="text-align:center;font-weight:900;font-size:22px">${L.name} — ${U.e} ${U.n.split(': ')[1]}</div></div>`+syl+
   `<h2>كلمات فيها حرف ${dispCh(L)}</h2><div class="words">`+L.w.map((w,j)=>`<div class="w" onclick="sayWord(${L.i},${j},this)"><div class="e">${w.e}</div><div class="t">${hl(w.t,c)}</div></div>`).join('')+`</div>

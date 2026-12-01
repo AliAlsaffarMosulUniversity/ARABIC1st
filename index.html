@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>قراءتي الجديدة — آدم</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#7c3aed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="./icon-192.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -88,7 +92,7 @@ h2{color:#fff;font-size:24px;margin:14px 0 8px;text-shadow:0 2px 0 rgba(0,0,0,.2
 <div id="app"></div>
 <div class="foot">
   <button onclick="invite()">📣 ادعُ صديقاً</button>
-  <button onclick="installInfo()">📲 حمّل التطبيق</button>
+  <button id="installAppBtn" onclick="installApp()">📲 تثبيت التطبيق</button>
   <button onclick="about()">💜 من نحن</button>
 </div>
 <script>
@@ -370,6 +374,21 @@ function installInfo(){modal(`<h3 style="margin:0">📲 ضع التطبيق عل
 /* نجوم الخلفية */
 (function(){const s=$('sky');for(let i=0;i<34;i++){const e=document.createElement('i');e.textContent=['✦','★','✧','•'][i%4];e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';e.style.fontSize=(10+Math.random()*16)+'px';e.style.animationDelay=Math.random()*3+'s';s.appendChild(e)}})();
 render();
+
+let deferredInstallPrompt=null;
+function updateInstallButton(){
+ const b=document.getElementById('installAppBtn');
+ if(b) b.hidden=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+}
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;});
+window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;const b=document.getElementById('installAppBtn');if(b)b.hidden=true;});
+async function installApp(){
+ if(deferredInstallPrompt){const p=deferredInstallPrompt;deferredInstallPrompt=null;try{await p.prompt();const choice=await p.userChoice;if(choice.outcome==='accepted')return;}catch(e){}}
+ modal('<h3 style="margin:0">📲 تثبيت التطبيق</h3><p><b>أندرويد:</b> افتح التطبيق في Chrome، ثم من القائمة ⋮ اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.<br><b>آيفون:</b> افتحه في Safari، واضغط مشاركة ⬆️ ثم إضافة إلى الشاشة الرئيسية.<br><b>الحاسوب:</b> افتحه في Chrome أو Edge واختر تثبيت التطبيق من شريط العنوان أو القائمة.</p>');
+}
+updateInstallButton();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('PWA registration:',e)));}
+
 </script>
 </body>
 </html>
